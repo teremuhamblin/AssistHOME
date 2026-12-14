@@ -1,0 +1,1 @@
+source "$BR2_EXTERNAL_ASSISTHOME_PATH/package/assisthome-service/Config.in"
