@@ -1,0 +1,11 @@
+[Unit]
+Description=Initialisation de la partition /data
+Before=data.mount
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/data-init.sh
+
+[Install]
+WantedBy=local-fs-pre.target
