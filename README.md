@@ -1,131 +1,112 @@
-###### README.md >> markdown 
+# AssistHOME
 
----
+**AssistHOME** est un projet d’OS personnel basé sur Buildroot, conçu pour fournir une base Linux minimaliste, reproductible et dédiée à l’exécution de services conteneurisés dans un environnement domestique ou contrôlé.
 
-# 📦 AssistHOME
-## ✅ OS-Personnel
-   - — Version 5.0.0
-   - — Quantum Stability Release
+> **Version documentée :** `1.0.0 — Initial Release`
+> La feuille de route cible les versions ultérieures jusqu’à la v5, mais elles ne sont pas toutes représentées par les fichiers actuellement présents dans le dépôt.
 
-**Système d’exploitation sécurisé et conteneurisé, conçu pour une mission unique** :  
+## État du projet
+
+| Élément | État actuel |
+|---|---|
+| Version | 1.0.0 |
+| Base | Buildroot |
+| Conteneurs | Docker |
+| Root filesystem | SquashFS |
+| Partition persistante | `/data` |
+| Plateformes documentées | x86_64, Raspberry Pi 4, Raspberry Pi 5 |
+| Statut | Documentation et conception en cours |
+
+## Objectifs
+
+- Produire une image Linux minimale et reproductible.
+- Utiliser un rootfs en lecture seule pour préserver l’intégrité du système.
+- Séparer le système et les données persistantes.
+- Exécuter le service principal dans un conteneur.
+- Maintenir une structure simple, auditable et évolutive.
+
+## Fonctionnalités prévues
+
+Les éléments ci-dessous sont organisés par objectif de version dans la [roadmap](docs/ROADMAP.md). Ils peuvent différer de ce qui est déjà implémenté dans le dépôt.
+
+| Étape | Cible |
+|---|---|
+| v1 | Base Buildroot, Docker, SquashFS et stockage persistant |
+| v2 | Renforcement kernel, ZRAM et optimisation du démarrage |
+| v3 | Multi-services, supervision et gestion des secrets |
+| v4 | btrfs, snapshots, nftables et modules dynamiques |
+| v5 | RAUC, AppArmor, superviseur interne et support multi-plateformes |
+
+## Architecture
+
+Le dépôt décrit une architecture en cinq couches :
+
+1. Bootloader : U-Boot ou GRUB.
+2. Kernel Linux minimal.
+3. Base Buildroot avec systemd ou un init adapté.
+4. Service conteneurisé.
+5. Stockage séparé entre rootfs immuable et données persistantes.
+
+Consultez [l’architecture technique](docs/architecture.md) et [la structure du projet](docs/structure.md) pour les détails.
+
+## Structure du dépôt
+
 ```text
-Fournir une base stable, résiliente et auto‑maintenue pour exécuter un service principal ou un ensemble de services en environnement contrôlé.
+AssistHOME/
+├── Buildroot/
+│   └── docs/               # Notes et modèles liés à Buildroot
+├── docs/
+│   ├── architecture.md
+│   ├── structure.md
+│   ├── ROADMAP.md
+│   └── CHANGELOG.md
+├── .github/
+│   ├── CONTRIBUTING.md
+│   ├── SECURITY.md
+│   ├── SUPPORT.md
+│   └── CODEOFCONDUCT.md
+└── README.md
 ```
 
----
+## Compilation
 
-### 🎯 Objectifs
->> v5.0.0
-```text
-- OS minimal basé sur Buildroot
-- Rootfs en lecture seule (SquashFS) pour garantir l’intégrité
-- Partition /data en btrfs avec snapshots (v4+)
-- Podman comme moteur de conteneurs (Docker toujours supporté)
-- Superviseur interne (v5+) pour orchestrer les services
-- Mises à jour OTA via RAUC (v5+)
-- Sécurité avancée : AppArmor, sandboxing, firewall nftables
-- Multi‑plateformes : x86_64 UEFI, Raspberry Pi 4, Raspberry Pi 5
-- Architecture modulaire, évolutive, doctrinale
-```
+Les actifs de compilation Buildroot ne sont pas encore tous présents dans ce dépôt. Les fichiers décrits dans [la structure Buildroot](Buildroot/docs/structure-buildroot.md) servent actuellement de spécification technique et peuvent servir de base à l’intégration réelle.
 
-### 🧬 Capacités principales
->> v1 → v5
-- v1 : Fondation Buildroot + Docker + SquashFS  
-- v2 : Renforcement structurel + ZRAM + optimisation kernel  
-- v3 : Multi‑services + monitoring + gestion des secrets  
-- v4 : Migration ext4 → btrfs + snapshots + firewall + modules dynamiques  
-- v5 : OTA RAUC + superviseur interne + AppArmor + multi‑plateformes + logs centralisés
+Avant toute tentative de compilation, vérifiez que les éléments suivants sont disponibles :
 
----
+- Une configuration Buildroot pour la cible choisie.
+- Un kernel adapté à cette cible.
+- Les scripts d’overlay, de post-build et de lancement du service.
+- Un chemin reproductible pour télécharger les sources et produire l’image.
 
-### 📁 Structure
-> *Voir **structure.md** pour l’organisation complète du projet*.
+## Sécurité
 
----
+La politique de signalement et les catégories concernées sont décrites dans [SECURITY.md](.github/SECURITY.md).
 
-### 🧩 Architecture
-> *Voir **architecture.md** pour les couches techniques et le cycle de boot*.
+Pour signaler une vulnérabilité, ouvrez une [avis de sécurité privé](https://github.com/teremuhamblin/AssistHOME/security/advisories/new) si vous disposez des droits nécessaires. À défaut, utilisez les canaux définis dans la politique de sécurité.
 
----
+## Contribuer
 
-### 🛠️ Buildroot & Système
-- Configurations multi‑plateformes (configs/)
-- Kernel minimal optimisé (linux.config)
-- Overlay strict (overlay/)
-- Services systemd (docker.service, core-service.service, supervisor.service)
-- Scripts d’initialisation (os-init.sh)
-- Packages internes (Docker, Podman, Supervisor)
+Les contributions sont les bienvenues lorsqu’elles restent ciblées et vérifiables.
 
----
+1. Créez une branche depuis `main`.
+2. Effectuez une modification limitée à un objectif précis.
+3. Documentez les commandes de validation et les impacts système.
+4. Ouvrez une pull request avec le contexte technique nécessaire.
 
-### 🔧 Mainteneurs
-> *Voir* **maintainers.md**
+Consultez [CONTRIBUTING.md](.github/CONTRIBUTING.md) et le [CODEOFCONDUCT.md](.github/CODEOFCONDUCT.md) avant toute contribution.
 
----
+## Documentation
 
-### 👥 Contributeurs
-> *Voir* **ALL-CONTRIBUTORS.md**
+- [Architecture](docs/architecture.md)
+- [Structure du projet](docs/structure.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Structure Buildroot](Buildroot/docs/structure-buildroot.md)
+- [Version](.github/VERSION.md)
+- [Mainteneurs](.github/MAINTAINERS.md)
+- [Contributeurs](.github/ALL-CONTRIBUTORS.md)
 
----
+## Licence
 
-### 📅 Roadmap & Versions
-- Roadmap complète v1 → v5 : ROADMAP.md
-- Historique complet : CHANGELOG.md
-- Milestones : milestone.md
-- Releases globales : release.md
-
----
-
-### 🔐 Sécurité
-> *Voir* **.github/SECURITY.md**.
-
-Inclut :
-- AppArmor (v5)
-- nftables firewall (v4+)
-- Rootfs en lecture seule
-- Sandboxing des conteneurs
-- Gestion des secrets (v3+)
-
----
-
-### 🛡️ Résilience & Maintenance
-- Snapshots btrfs (v4+)
-- Mises à jour OTA RAUC (v5)
-- Superviseur interne (v5)
-- Logs centralisés via Loki (v5)
-
----
-
-### 📜 Licence
-LICENSE AssistGOME PERSO  
-Libre d’utilisation et de modification.
-
----
-
-### 🧭 Gouvernance GitHub
-- Issues globales : issue.md
-- Discussions globales : discussion.md
-- PR globales : pull_request.md
-- Support : .github/SUPPORT.md
-- Code de conduite : .github/CODEOFCONDUCT.md
-- Contributing : .github/CONTRIBUTING.md
-
----
-
-### 🧱 État du projet
-OS-Personnel v5.0.0 est désormais un système complet, stable, sécurisé, auto‑maintenu et multi‑plateformes, prêt pour les évolutions v6+ (HA‑like, cluster, nodes, etc.).
-
----
-
-### 🧭 Gouvernance GitHub
-- Issues globales : issue.md
-- Discussions globales : discussion.md
-- PR globales : pull_request.md
-- Support : .github/SUPPORT.md
-- Code de conduite : .github/CODEOFCONDUCT.md
-- Contributing : .github/CONTRIBUTING.md
-
----
-
-### 🧱 État du projet
-OS-Personnel v5.0.0 est désormais un système complet, stable, sécurisé, auto‑maintenu et multi‑plateformes, prêt pour les évolutions v6+ (HA‑like, cluster, nodes, etc.).
+Aucun fichier de licence n’est actuellement inclus dans le dépôt. Le contenu n’est donc pas couvert par une licence open-source identifiable, sauf accord explicite du mainteneur.
