@@ -1,0 +1,14 @@
+[Unit]
+Description=Service conteneurisé AssistHOME
+After=docker.service data.mount network-online.target
+Requires=docker.service data.mount
+
+[Service]
+ExecStartPre=-/usr/bin/docker rm -f assisthome
+ExecStart=/usr/bin/docker run --name assisthome --read-only -v /data/assisthome:/data \
+  --restart=no ghcr.io/teremuhamblin/assisthome:latest
+ExecStop=/usr/bin/docker stop assisthome
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
