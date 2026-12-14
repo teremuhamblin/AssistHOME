@@ -3,7 +3,6 @@
 ---
 
 # 📦 AssistHOME
-
 ## ✅ OS-Personnel
    - — Version 5.0.0
    - — Quantum Stability Release
@@ -31,7 +30,6 @@ Fournir une base stable, résiliente et auto‑maintenue pour exécuter un servi
 
 ### 🧬 Capacités principales
 >> v1 → v5
-```text
 - v1 : Fondation Buildroot + Docker + SquashFS  
 - v2 : Renforcement structurel + ZRAM + optimisation kernel  
 - v3 : Multi‑services + monitoring + gestion des secrets  
@@ -40,17 +38,17 @@ Fournir une base stable, résiliente et auto‑maintenue pour exécuter un servi
 
 ---
 
-📁 Structure
-> Voir structure.md pour l’organisation complète du projet.
+### 📁 Structure
+> *Voir **structure.md** pour l’organisation complète du projet*.
 
 ---
 
-🧩 Architecture
-> Voir architecture.md pour les couches techniques et le cycle de boot.
+### 🧩 Architecture
+> *Voir **architecture.md** pour les couches techniques et le cycle de boot*.
 
 ---
 
-🛠️ Buildroot & Système
+### 🛠️ Buildroot & Système
 - Configurations multi‑plateformes (configs/)
 - Kernel minimal optimisé (linux.config)
 - Overlay strict (overlay/)
@@ -60,17 +58,17 @@ Fournir une base stable, résiliente et auto‑maintenue pour exécuter un servi
 
 ---
 
-🔧 Mainteneurs
-> Voir maintainers.md.
+### 🔧 Mainteneurs
+> *Voir* **maintainers.md**
 
 ---
 
-👥 Contributeurs
-> Voir all-contributors.md.
+### 👥 Contributeurs
+> *Voir* **ALL-CONTRIBUTORS.md**
 
 ---
 
-📅 Roadmap & Versions
+### 📅 Roadmap & Versions
 - Roadmap complète v1 → v5 : ROADMAP.md
 - Historique complet : CHANGELOG.md
 - Milestones : milestone.md
@@ -78,8 +76,8 @@ Fournir une base stable, résiliente et auto‑maintenue pour exécuter un servi
 
 ---
 
-🔐 Sécurité
-> Voir .github/SECURITY.md.
+### 🔐 Sécurité
+> *Voir* **.github/SECURITY.md**.
 
 Inclut :
 - AppArmor (v5)
@@ -90,7 +88,7 @@ Inclut :
 
 ---
 
-🛡️ Résilience & Maintenance
+### 🛡️ Résilience & Maintenance
 - Snapshots btrfs (v4+)
 - Mises à jour OTA RAUC (v5)
 - Superviseur interne (v5)
@@ -98,13 +96,13 @@ Inclut :
 
 ---
 
-📜 Licence
+### 📜 Licence
 LICENSE AssistGOME PERSO  
 Libre d’utilisation et de modification.
 
 ---
 
-🧭 Gouvernance GitHub
+### 🧭 Gouvernance GitHub
 - Issues globales : issue.md
 - Discussions globales : discussion.md
 - PR globales : pull_request.md
@@ -114,7 +112,7 @@ Libre d’utilisation et de modification.
 
 ---
 
-🧱 État du projet
+### 🧱 État du projet
 OS-Personnel v5.0.0 est désormais un système complet, stable, sécurisé, auto‑maintenu et multi‑plateformes, prêt pour les évolutions v6+ (HA‑like, cluster, nodes, etc.).
 
 ---
