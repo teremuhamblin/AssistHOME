@@ -2,20 +2,20 @@
 
 **AssistHOME** est un projet d’OS personnel basé sur Buildroot, conçu pour fournir une base Linux minimaliste, reproductible et dédiée à l’exécution de services conteneurisés dans un environnement domestique ou contrôlé.
 
-> **Version documentée :** `1.0.0 — Initial Release`
+> **Version documentée :** `1.1.0 — Image x86_64 (BR2_EXTERNAL)`
 > La feuille de route cible les versions ultérieures jusqu’à la v5, mais elles ne sont pas toutes représentées par les fichiers actuellement présents dans le dépôt.
 
 ## État du projet
 
 | Élément | État actuel |
 |---|---|
-| Version | 1.0.0 |
-| Base | Buildroot |
+| Version | 1.1.0 |
+| Base | Buildroot (sous-module, version LTS épinglée) |
 | Conteneurs | Docker |
-| Root filesystem | SquashFS |
-| Partition persistante | `/data` |
-| Plateformes documentées | x86_64, Raspberry Pi 4, Raspberry Pi 5 |
-| Statut | Documentation et conception en cours |
+| Root filesystem | SquashFS (lecture seule) |
+| Partition persistante | `/data` (ext4) |
+| Plateformes | x86_64 (arbre de build présent) ; Raspberry Pi 4 et 5 (documentées, non implémentées) |
+| Statut | Première image x86_64 en cours de validation |
 
 ## Objectifs
 
@@ -32,6 +32,7 @@ Les éléments ci-dessous sont organisés par objectif de version dans la [roadm
 | Étape | Cible |
 |---|---|
 | v1 | Base Buildroot, Docker, SquashFS et stockage persistant |
+| v1.1 | Arbre BR2_EXTERNAL et image x86_64 bootable |
 | v2 | Renforcement kernel, ZRAM et optimisation du démarrage |
 | v3 | Multi-services, supervision et gestion des secrets |
 | v4 | btrfs, snapshots, nftables et modules dynamiques |
@@ -41,9 +42,9 @@ Les éléments ci-dessous sont organisés par objectif de version dans la [roadm
 
 Le dépôt décrit une architecture en cinq couches :
 
-1. Bootloader : U-Boot ou GRUB.
+1. Bootloader : GRUB EFI (x86_64) ; U-Boot prévu pour les cibles ARM.
 2. Kernel Linux minimal.
-3. Base Buildroot avec systemd ou un init adapté.
+3. Base Buildroot avec systemd.
 4. Service conteneurisé.
 5. Stockage séparé entre rootfs immuable et données persistantes.
 
@@ -53,8 +54,18 @@ Consultez [l’architecture technique](docs/architecture.md) et [la structure du
 
 ```text
 AssistHOME/
-├── Buildroot/
-│   └── docs/               # Notes et modèles liés à Buildroot
+├── buildroot/                  # Sous-module Git (version LTS épinglée)
+├── configs/
+│   └── assisthome_x86_64_defconfig
+├── board/assisthome/
+│   ├── common/                 # Overlay, post-build.sh
+│   └── x86_64/                 # genimage.cfg, post-image.sh, grub.cfg, linux.fragment
+├── package/assisthome-service/
+├── external.desc
+├── external.mk
+├── Config.in
+├── Makefile
+├── Buildroot/docs/             # Notes et modèles liés à Buildroot
 ├── docs/
 │   ├── architecture.md
 │   ├── structure.md
@@ -70,14 +81,24 @@ AssistHOME/
 
 ## Compilation
 
-Les actifs de compilation Buildroot ne sont pas encore tous présents dans ce dépôt. Les fichiers décrits dans [la structure Buildroot](Buildroot/docs/structure-buildroot.md) servent actuellement de spécification technique et peuvent servir de base à l’intégration réelle.
+Seule la cible x86_64 est disponible. Les cibles Raspberry Pi 4 et 5 ne sont pas encore implémentées.
 
-Avant toute tentative de compilation, vérifiez que les éléments suivants sont disponibles :
+```sh
+git clone --recurse-submodules [https://github.com/teremuhamblin/AssistHOME.git](https://github.com/teremuhamblin/AssistHOME.git)
+cd AssistHOME
+make x86_64
+```
 
-- Une configuration Buildroot pour la cible choisie.
-- Un kernel adapté à cette cible.
-- Les scripts d’overlay, de post-build et de lancement du service.
-- Un chemin reproductible pour télécharger les sources et produire l’image.
+L’image est produite dans `output/x86_64/images/disk.img`, accompagnée de `disk.img.sha256`.
+
+Test sous QEMU :
+
+```sh
+qemu-system-x86_64 -enable-kvm -m 1G -bios /usr/share/ovmf/OVMF.fd \
+  -drive file=output/x86_64/images/disk.img,format=raw -nographic
+```
+
+Limites connues : pas encore de CI, et le fragment kernel (SquashFS, Docker, virtio) reste à valider. Voir le [changelog](docs/CHANGELOG.md).
 
 ## Sécurité
 
@@ -109,4 +130,4 @@ Consultez [CONTRIBUTING.md](.github/CONTRIBUTING.md) et le [CODEOFCONDUCT.md](.g
 
 ## Licence
 
-Aucun fichier de licence n’est actuellement inclus dans le dépôt. Le contenu n’est donc pas couvert par une licence open-source identifiable, sauf accord explicite du mainteneur.
+Voir le fichier [LICENSE](LICENSE). Buildroot et les paquets embarqués restent soumis à leurs propres licences.
